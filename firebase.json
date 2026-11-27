@@ -1,0 +1,25 @@
+{
+  "hosting": {
+    "public": "public",
+    "ignore": ["firebase.json", "**/.*"],
+    "cleanUrls": true,
+    "redirects": [
+      { "source": "/L/:id", "destination": "/?l=:id", "type": 302 },
+      { "source": "/l/:id", "destination": "/?l=:id", "type": 302 }
+    ],
+    "headers": [
+      {
+        "source": "/audio/**",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+      },
+      {
+        "source": "/podaci/**",
+        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      }
+    ]
+  },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  }
+}

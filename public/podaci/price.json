@@ -1,0 +1,195 @@
+{
+  "verzija": 1,
+  "lokacije": [
+    {
+      "id": "01",
+      "naziv": {
+        "hr": "Ričice – brana",
+        "en": "",
+        "de": "",
+        "it": "",
+        "fr": ""
+      },
+      "zastita": {
+        "hr": "[UPISATI] Kratka poruka o tome kako čuvati ovo mjesto.",
+        "en": "",
+        "de": "",
+        "it": "",
+        "fr": ""
+      },
+      "price": [
+        {
+          "id": "01-a",
+          "vrsta": "neodredeno",
+          "naslov": {
+            "hr": "Parlov Mate",
+            "en": "",
+            "de": "",
+            "it": "",
+            "fr": ""
+          },
+          "tekst": {
+            "hr": "[UPISATI] Ovdje dolazi priča koju zapišu učenici.",
+            "en": "",
+            "de": "",
+            "it": "",
+            "fr": ""
+          },
+          "audio": {}
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "naziv": {
+        "hr": "Vinjani Gornji – stari hrast",
+        "en": "",
+        "de": "",
+        "it": "",
+        "fr": ""
+      },
+      "zastita": {
+        "hr": "[UPISATI] Kratka poruka o tome kako čuvati ovo mjesto.",
+        "en": "",
+        "de": "",
+        "it": "",
+        "fr": ""
+      },
+      "price": [
+        {
+          "id": "02-a",
+          "vrsta": "neodredeno",
+          "naslov": {
+            "hr": "Krvava svadba",
+            "en": "",
+            "de": "",
+            "it": "",
+            "fr": ""
+          },
+          "tekst": {
+            "hr": "[UPISATI] Ovdje dolazi priča koju zapišu učenici.",
+            "en": "",
+            "de": "",
+            "it": "",
+            "fr": ""
+          },
+          "audio": {}
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "naziv": {
+        "hr": "Proložac Donji",
+        "en": "",
+        "de": "",
+        "it": "",
+        "fr": ""
+      },
+      "zastita": {
+        "hr": "[UPISATI] Kratka poruka o tome kako čuvati ovo mjesto.",
+        "en": "",
+        "de": "",
+        "it": "",
+        "fr": ""
+      },
+      "price": [
+        {
+          "id": "03-a",
+          "vrsta": "legenda",
+          "naslov": {
+            "hr": "Legenda o dva oka",
+            "en": "",
+            "de": "",
+            "it": "",
+            "fr": ""
+          },
+          "tekst": {
+            "hr": "[UPISATI] Ovdje dolazi priča koju zapišu učenici.",
+            "en": "",
+            "de": "",
+            "it": "",
+            "fr": ""
+          },
+          "audio": {}
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "naziv": {
+        "hr": "Medov Dolac",
+        "en": "",
+        "de": "",
+        "it": "",
+        "fr": ""
+      },
+      "zastita": {
+        "hr": "[UPISATI] Kratka poruka o tome kako čuvati ovo mjesto.",
+        "en": "",
+        "de": "",
+        "it": "",
+        "fr": ""
+      },
+      "price": [
+        {
+          "id": "04-a",
+          "vrsta": "neodredeno",
+          "naslov": {
+            "hr": "Prosjaci i sinovi",
+            "en": "",
+            "de": "",
+            "it": "",
+            "fr": ""
+          },
+          "tekst": {
+            "hr": "[UPISATI] Ovdje dolazi priča koju zapišu učenici.",
+            "en": "",
+            "de": "",
+            "it": "",
+            "fr": ""
+          },
+          "audio": {}
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "naziv": {
+        "hr": "Zmijavci – Dikovača",
+        "en": "",
+        "de": "",
+        "it": "",
+        "fr": ""
+      },
+      "zastita": {
+        "hr": "[UPISATI] Kratka poruka o tome kako čuvati ovo mjesto.",
+        "en": "",
+        "de": "",
+        "it": "",
+        "fr": ""
+      },
+      "price": [
+        {
+          "id": "05-a",
+          "vrsta": "neodredeno",
+          "naslov": {
+            "hr": "Dikovača",
+            "en": "",
+            "de": "",
+            "it": "",
+            "fr": ""
+          },
+          "tekst": {
+            "hr": "[UPISATI] Ovdje dolazi priča koju zapišu učenici.",
+            "en": "",
+            "de": "",
+            "it": "",
+            "fr": ""
+          },
+          "audio": {}
+        }
+      ]
+    }
+  ]
+}

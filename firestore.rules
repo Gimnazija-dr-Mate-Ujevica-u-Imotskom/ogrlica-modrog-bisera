@@ -1,0 +1,34 @@
+rules_version = '2';
+
+// Pravila pristupa bazi.
+//
+// Posjetitelji smiju SAMO dodati novi događaj (skeniranje, čitanje, slušanje).
+// Ne smiju čitati, mijenjati ni brisati ništa. Podatke čitaju mentori kroz
+// Firebase konzolu ili skriptu za izvoz.
+//
+// Događaj ne sadrži nikakve osobne podatke: samo lokaciju, jezik, vrstu i vrijeme.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /dogadaji/{id} {
+      allow read, update, delete: if false;
+
+      allow create: if
+        request.resource.data.keys().hasOnly(['lokacija', 'jezik', 'vrsta', 'vrijeme'])
+        && request.resource.data.keys().hasAll(['lokacija', 'jezik', 'vrsta', 'vrijeme'])
+        && request.resource.data.lokacija is string
+        && request.resource.data.lokacija.matches('^[0-9]{2}$')
+        && request.resource.data.jezik in ['hr', 'en', 'de', 'it', 'fr']
+        && request.resource.data.vrsta in ['skeniranje', 'citanje', 'slusanje']
+        && request.resource.data.vrijeme is timestamp
+        && request.resource.data.vrijeme > request.time - duration.value(1, 'h')
+        && request.resource.data.vrijeme < request.time + duration.value(1, 'h');
+    }
+
+    // Sve ostalo je zaključano.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

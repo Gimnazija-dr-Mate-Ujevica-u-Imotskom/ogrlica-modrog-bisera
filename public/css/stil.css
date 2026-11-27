@@ -1,0 +1,61 @@
+/* Osnovni izgled. Pravi dizajn dolazi u koraku 2. */
+
+:root {
+  --modra: #0b4f8a;
+  --tekst: #1d1d1f;
+  --pozadina: #ffffff;
+  --blijedo: #5f6368;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--tekst);
+  background: var(--pozadina);
+}
+
+body {
+  margin: 0 auto;
+  max-width: 40rem;
+  padding: 1rem;
+}
+
+header h1 {
+  font-size: 1.4rem;
+  margin: 0 0 0.75rem;
+}
+
+header h1 a {
+  color: var(--modra);
+  text-decoration: none;
+}
+
+#jezici {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+}
+
+#jezici button {
+  font: inherit;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--modra);
+  border-radius: 999px;
+  background: none;
+  color: var(--modra);
+  cursor: pointer;
+}
+
+#jezici button[aria-pressed="true"] {
+  background: var(--modra);
+  color: #fff;
+}
+
+.napomena {
+  color: var(--blijedo);
+  font-style: italic;
+}
+
+.zastita {
+  border-left: 4px solid var(--modra);
+  padding-left: 0.75rem;
+  color: var(--blijedo);
+}
