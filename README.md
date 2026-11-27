@@ -16,7 +16,9 @@ public/                 ← sve što se objavljuje na internetu
   index.html
   css/stil.css
   js/
-    app.js              ← ulazna točka: što se prikazuje
+    app.js              ← ulazna točka: što se prikazuje i kada se bilježi
+    prikaz.js           ← slaže HTML (popis, lokacija, priča, gumbi)
+    tekstovi.js         ← natpisi sučelja na pet jezika
     baza.js             ← JEDINO mjesto koje zna odakle dolaze podaci
     jezik.js            ← popis jezika i pamćenje odabranog jezika
     firebase-konfig.js  ← podaci o Firebase projektu (upisuju se jednom)
@@ -46,6 +48,8 @@ Stranica koristi JavaScript module, pa se ne može otvoriti dvoklikom na
 - **Node:** `npx serve public`
 
 Lokacija se otvara dodavanjem `?l=01` na adresu, npr. http://localhost:8000/?l=01.
+Tako otvorena lokacija broji se kao skeniranje QR koda. Lokacije otvorene s popisa
+dobivaju `&iz=popis` i ne broje se kao skeniranje.
 
 Dok `firebase-konfig.js` nije popunjen, aplikacija radi u **probnom načinu**:
 sve se prikazuje, a skeniranja se samo ispisuju u konzolu preglednika (F12).

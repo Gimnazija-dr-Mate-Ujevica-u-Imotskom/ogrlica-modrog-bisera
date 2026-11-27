@@ -54,7 +54,16 @@ dopuštaju samo dodavanje, ništa drugo.
 |---|---|---|
 | `lokacija` | `"07"` | |
 | `jezik` | `"de"` | jezik prikazan u trenutku događaja |
-| `vrsta` | `"skeniranje"` | ili `"citanje"`, `"slusanje"` |
+| `vrsta` | `"skeniranje"` | ili `"citanje"`, `"slusanje"` — vidi niže |
 | `vrijeme` | timestamp | vrijeme uređaja; pravila odbijaju odstupanje veće od 1 h |
+
+Kada se što bilježi:
+
+- **skeniranje** — lokacija otvorena adresom `?l=07` (QR kod preko `/L/07`).
+  Otvaranje s popisa lokacija (`?l=07&iz=popis`) se **ne** broji.
+- **citanje** — posjetitelj je otvorio tekst priče.
+- **slusanje** — posjetitelj je pokrenuo snimku.
+
+Svaki se događaj bilježi najviše jednom po posjetu stranici, za svaki jezik posebno.
 
 Nema osobnih podataka. Vidi [ODLUKE.md](ODLUKE.md), odluka 7.

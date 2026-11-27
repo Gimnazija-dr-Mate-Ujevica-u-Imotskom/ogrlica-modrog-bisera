@@ -1,24 +1,37 @@
-/* Osnovni izgled. Pravi dizajn dolazi u koraku 2. */
+/* Izgled aplikacije.
+ *
+ * Stranica se najčešće otvara na mobitelu, vani, na suncu:
+ * velik tekst, jak kontrast, veliki gumbi, ništa suvišno.
+ */
 
 :root {
   --modra: #0b4f8a;
+  --modra-svijetla: #e8f0f8;
   --tekst: #1d1d1f;
+  --blijedo: #555b61;
   --pozadina: #ffffff;
-  --blijedo: #5f6368;
+  --rub: #d0d7de;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 112.5%; /* 18 px — čitljivo na suncu */
   line-height: 1.6;
   color: var(--tekst);
   background: var(--pozadina);
 }
 
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0 auto;
   max-width: 40rem;
-  padding: 1rem;
+  padding: 1rem 1rem 3rem;
 }
 
+/* --- Zaglavlje i jezici --- */
+
 header h1 {
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   margin: 0 0 0.75rem;
 }
 
@@ -36,10 +49,12 @@ header h1 a {
 
 #jezici button {
   font: inherit;
-  padding: 0.4rem 0.8rem;
-  border: 1px solid var(--modra);
+  font-size: 0.9rem;
+  min-height: 2.5rem;
+  padding: 0.3rem 0.9rem;
+  border: 2px solid var(--modra);
   border-radius: 999px;
-  background: none;
+  background: var(--pozadina);
   color: var(--modra);
   cursor: pointer;
 }
@@ -49,13 +64,139 @@ header h1 a {
   color: #fff;
 }
 
+/* --- Popis lokacija --- */
+
+.uvod {
+  color: var(--blijedo);
+}
+
+.popis-lokacija {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.popis-lokacija a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 0.5rem;
+  border-bottom: 1px solid var(--rub);
+  color: var(--tekst);
+  text-decoration: none;
+}
+
+.popis-lokacija .broj {
+  flex: none;
+  width: 2.2rem;
+  height: 2.2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--modra);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* --- Lokacija i priča --- */
+
+h2 {
+  font-size: 1.6rem;
+  line-height: 1.25;
+  margin: 0 0 1rem;
+}
+
+.prica {
+  margin-bottom: 2rem;
+}
+
+.prica h3 {
+  font-size: 1.25rem;
+  margin: 0 0 0.75rem;
+}
+
+.gumbi {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.gumb {
+  font: inherit;
+  font-weight: 600;
+  min-height: 3.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px solid var(--modra);
+  border-radius: 0.75rem;
+  background: var(--modra);
+  color: #fff;
+  cursor: pointer;
+}
+
+.gumb[aria-expanded="true"] {
+  background: var(--pozadina);
+  color: var(--modra);
+}
+
+.gumb:disabled {
+  border-color: var(--rub);
+  background: var(--modra-svijetla);
+  color: var(--blijedo);
+  cursor: not-allowed;
+}
+
+.ikona {
+  font-size: 1.3rem;
+}
+
+audio {
+  width: 100%;
+  margin-bottom: 0.75rem;
+}
+
+.tekst p {
+  margin: 0 0 1rem;
+}
+
 .napomena {
   color: var(--blijedo);
+  font-size: 0.9rem;
   font-style: italic;
 }
 
 .zastita {
+  margin: 2rem 0;
+  padding: 0.75rem 1rem;
   border-left: 4px solid var(--modra);
-  padding-left: 0.75rem;
-  color: var(--blijedo);
+  background: var(--modra-svijetla);
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.zastita h3 {
+  font-size: 1rem;
+  margin: 0 0 0.25rem;
+  color: var(--modra);
+}
+
+.zastita p {
+  margin: 0;
+}
+
+.natrag {
+  color: var(--modra);
+}
+
+.poruka {
+  font-size: 1.1rem;
+}
+
+/* Vidljiv fokus za tipkovnicu */
+:focus-visible {
+  outline: 3px solid #f5a623;
+  outline-offset: 2px;
 }
