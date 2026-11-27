@@ -58,6 +58,13 @@ export async function dohvatiLokaciju(idLokacije, jezik) {
       tekst: tekst.tekst,
       audio: p.audio?.[jezik] ?? null, // zvuk se NE nadomješta drugim jezikom
       prijevodNedostaje: tekst.prijevodNedostaje,
+      slike: (p.slike ?? []).map((s) => ({
+        datoteka: s.datoteka,
+        opis: naJeziku(s.opis, jezik).tekst,
+        izvor: s.izvor,
+        ai: s.ai === true,
+      })),
+      video: p.video ? { url: p.video.url, ai: p.video.ai === true } : null,
     };
   });
 
@@ -82,6 +89,11 @@ export function zabiljeziCitanje(idLokacije, jezik) {
 /** Zapisuje da je netko pokrenuo zvučnu snimku. */
 export function zabiljeziSlusanje(idLokacije, jezik) {
   return zabiljeziDogadaj(idLokacije, jezik, "slusanje");
+}
+
+/** Zapisuje da je netko otvorio video priče. */
+export function zabiljeziVideo(idLokacije, jezik) {
+  return zabiljeziDogadaj(idLokacije, jezik, "video");
 }
 
 // Događaj nikad ne sadrži osobne podatke: samo lokaciju, jezik, vrstu i vrijeme.

@@ -12,6 +12,7 @@ import {
   zabiljeziSkeniranje,
   zabiljeziCitanje,
   zabiljeziSlusanje,
+  zabiljeziVideo,
 } from "./baza.js";
 import { JEZICI, pocetniJezik, spremiJezik } from "./jezik.js";
 import { nacrtajPopis, nacrtajLokaciju, nacrtajPoruku, element } from "./prikaz.js";
@@ -69,6 +70,7 @@ function naDogadaj(vrsta, prica) {
 
   if (vrsta === "citanje") zabiljeziCitanje(idLokacije, jezik);
   if (vrsta === "slusanje") zabiljeziSlusanje(idLokacije, jezik);
+  if (vrsta === "video") zabiljeziVideo(idLokacije, jezik);
 }
 
 function prikaziIzbornikJezika() {

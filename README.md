@@ -24,6 +24,7 @@ public/                 ← sve što se objavljuje na internetu
     firebase-konfig.js  ← podaci o Firebase projektu (upisuju se jednom)
   podaci/price.json     ← SVE priče, prijevodi i lokacije
   audio/                ← smanjeni MP3 zapisi (01-a-hr.mp3, 01-a-en.mp3 …)
+  slike/                ← fotografije uz priče (WebP, do 300 KB)
 alati/
   provjeri-podatke.mjs  ← provjera price.json prije objave
 docs/

@@ -9,6 +9,9 @@ import { ZADANI_JEZIK } from "./jezik.js";
 
 const TEKSTOVI = {
   hr: {
+    pogledajVideo: "Pogledaj video",
+    izvor: "Izvor",
+    izradioAI: "Izrađeno uz pomoć umjetne inteligencije.",
     procitaj: "Pročitaj",
     poslusaj: "Poslušaj",
     sakrij: "Sakrij tekst",
@@ -21,6 +24,9 @@ const TEKSTOVI = {
     greskaUcitavanja: "Priče se trenutno ne mogu učitati. Provjerite vezu i pokušajte ponovno.",
   },
   en: {
+    pogledajVideo: "Watch the video",
+    izvor: "Source",
+    izradioAI: "Created with the help of artificial intelligence.",
     procitaj: "Read",
     poslusaj: "Listen",
     sakrij: "Hide text",
@@ -33,6 +39,9 @@ const TEKSTOVI = {
     greskaUcitavanja: "The stories cannot be loaded right now. Check your connection and try again.",
   },
   de: {
+    pogledajVideo: "Video ansehen",
+    izvor: "Quelle",
+    izradioAI: "Mit Hilfe künstlicher Intelligenz erstellt.",
     procitaj: "Lesen",
     poslusaj: "Anhören",
     sakrij: "Text ausblenden",
@@ -45,6 +54,9 @@ const TEKSTOVI = {
     greskaUcitavanja: "Die Geschichten können gerade nicht geladen werden. Bitte Verbindung prüfen und erneut versuchen.",
   },
   it: {
+    pogledajVideo: "Guarda il video",
+    izvor: "Fonte",
+    izradioAI: "Realizzato con l’aiuto dell’intelligenza artificiale.",
     procitaj: "Leggi",
     poslusaj: "Ascolta",
     sakrij: "Nascondi il testo",
@@ -57,6 +69,9 @@ const TEKSTOVI = {
     greskaUcitavanja: "Al momento non è possibile caricare le storie. Controlla la connessione e riprova.",
   },
   fr: {
+    pogledajVideo: "Voir la vidéo",
+    izvor: "Source",
+    izradioAI: "Réalisé à l’aide de l’intelligence artificielle.",
     procitaj: "Lire",
     poslusaj: "Écouter",
     sakrij: "Masquer le texte",

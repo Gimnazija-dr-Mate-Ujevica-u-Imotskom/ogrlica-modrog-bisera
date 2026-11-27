@@ -22,7 +22,8 @@ export function nacrtajPopis(lokacije, jezik) {
 
 /**
  * Jedna lokacija s pričama.
- * naDogadaj(vrsta, prica) se pozove kad posjetitelj otvori tekst ili pokrene zvuk.
+ * naDogadaj(vrsta, prica) se pozove kad posjetitelj otvori tekst, pokrene zvuk
+ * ili otvori video.
  */
 export function nacrtajLokaciju(lokacija, jezik, naDogadaj) {
   const dijelovi = [element("h2", lokacija.naziv)];
@@ -93,8 +94,44 @@ function nacrtajPricu(prica, jezik, naDogadaj) {
     clanak.append(element("p", t(jezik, "nemaSnimke"), "napomena"));
   }
 
+  // --- Video (na YouTubeu; ništa se ne učitava dok posjetitelj ne klikne) ---
+  if (prica.video) {
+    const veza = element("a", null, "gumb gumb-video");
+    veza.href = prica.video.url;
+    veza.target = "_blank";
+    veza.rel = "noopener";
+    const i = element("span", "▶", "ikona");
+    i.setAttribute("aria-hidden", "true");
+    veza.append(i, element("span", t(jezik, "pogledajVideo")));
+    veza.addEventListener("click", () => naDogadaj("video", prica));
+    clanak.append(veza);
+    if (prica.video.ai) clanak.append(element("p", t(jezik, "izradioAI"), "napomena oznaka-ai"));
+  }
+
+  // --- Slike ---
+  for (const s of prica.slike) {
+    clanak.append(nacrtajSliku(s, jezik));
+  }
+
   clanak.append(tekst);
   return clanak;
+}
+
+function nacrtajSliku(slika, jezik) {
+  const figura = element("figure", null, "slika");
+  const img = document.createElement("img");
+  img.src = slika.datoteka;
+  img.alt = slika.opis;
+  img.loading = "lazy";
+  img.decoding = "async";
+  figura.append(img);
+
+  const potpis = element("figcaption", null);
+  if (slika.opis) potpis.append(element("span", slika.opis, "opis"));
+  potpis.append(element("span", `${t(jezik, "izvor")}: ${slika.izvor}`, "izvor"));
+  if (slika.ai) potpis.append(element("span", t(jezik, "izradioAI"), "oznaka-ai"));
+  figura.append(potpis);
+  return figura;
 }
 
 /** Poruka umjesto sadržaja (nepostojeća lokacija, greška pri učitavanju). */

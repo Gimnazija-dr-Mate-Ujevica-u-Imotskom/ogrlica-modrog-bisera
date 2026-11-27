@@ -9,7 +9,7 @@
 //
 // Ista provjera pokreće se automatski na GitHubu za svaki pull request.
 
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const JEZICI = ["hr", "en", "de", "it", "fr"];
@@ -92,6 +92,35 @@ for (const [i, l] of podaci.lokacije.entries()) {
         pogreske.push(`${gdjeP} → audio.${jezik}: putanja mora biti oblika "audio/01-a-${jezik}.mp3".`);
       } else if (!existsSync(join("public", putanja))) {
         pogreske.push(`${gdjeP} → audio.${jezik}: datoteka public/${putanja} ne postoji.`);
+      }
+    }
+
+    // Slike: svaka mora imati izvor i oznaku je li izrađena umjetnom inteligencijom.
+    for (const [n, s] of (p.slike ?? []).entries()) {
+      const gdjeS = `${gdjeP} → slika ${n + 1}`;
+      if (typeof s.datoteka !== "string" || !/^slike\/[a-z0-9-]+\.(webp|jpg|jpeg|png)$/.test(s.datoteka)) {
+        pogreske.push(`${gdjeS}: "datoteka" mora biti oblika "slike/${p.id}-1.webp".`);
+      } else if (!existsSync(join("public", s.datoteka))) {
+        pogreske.push(`${gdjeS}: datoteka public/${s.datoteka} ne postoji.`);
+      } else if (statSync(join("public", s.datoteka)).size > 300 * 1024) {
+        upozorenja.push(`${gdjeS}: slika ima više od 300 KB — smanjiti (slab signal na terenu).`);
+      }
+      if (typeof s.izvor !== "string" || !s.izvor.trim()) {
+        pogreske.push(`${gdjeS}: nedostaje "izvor". Bez izvora slika ne ide u aplikaciju.`);
+      }
+      if (typeof s.ai !== "boolean") {
+        pogreske.push(`${gdjeS}: "ai" mora biti true ili false (je li slika izrađena umjetnom inteligencijom).`);
+      }
+      if (s.opis !== undefined) provjeriVisejezicno(s.opis, `${gdjeS} → opis`, { obavezno: false });
+    }
+
+    // Video: samo poveznica (npr. YouTube), uz oznaku umjetne inteligencije.
+    if (p.video !== undefined) {
+      if (typeof p.video.url !== "string" || !p.video.url.startsWith("https://")) {
+        pogreske.push(`${gdjeP} → video: "url" mora počinjati s https://`);
+      }
+      if (typeof p.video.ai !== "boolean") {
+        pogreske.push(`${gdjeP} → video: "ai" mora biti true ili false.`);
       }
     }
   }
