@@ -30,7 +30,7 @@
 | `naziv` | Naziv lokacije. Hrvatski obavezan. |
 | `zastita` | Kratka poruka kako čuvati to mjesto. Hrvatski obavezan. |
 | `id` priče | Broj lokacije, crtica, slovo: `"07-a"`, `"07-b"`. |
-| `vrsta` | Jedno od: `legenda`, `povijest`, `znamenitost`, `saljiva`, `bastina`. |
+| `vrsta` | Jedno od: `legenda`, `povijest`, `znamenitost`, `saljiva`, `bastina`. Dok se ne odluči: `neodredeno` (provjera tada samo upozorava). |
 | `naslov`, `tekst` | Hrvatski obavezan. Dok prijevod ne postoji, ostaviti `""` — aplikacija tada prikaže hrvatski uz napomenu. |
 | `audio` | Samo jezici za koje snimka postoji. Datoteka mora biti u `public/audio/`. Zvuk se **ne** nadomješta drugim jezikom. |
 

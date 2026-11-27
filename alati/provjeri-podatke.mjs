@@ -76,8 +76,10 @@ for (const [i, l] of podaci.lokacije.entries()) {
     }
     idPrica.add(p.id);
 
-    if (!VRSTE.includes(p.vrsta)) {
-      pogreske.push(`${gdjeP}: "vrsta" mora biti jedno od: ${VRSTE.join(", ")}.`);
+    if (p.vrsta === "neodredeno") {
+      upozorenja.push(`${gdjeP}: "vrsta" još nije određena.`);
+    } else if (!VRSTE.includes(p.vrsta)) {
+      pogreske.push(`${gdjeP}: "vrsta" mora biti jedno od: ${VRSTE.join(", ")} (ili "neodredeno" dok se ne odluči).`);
     }
 
     provjeriVisejezicno(p.naslov, `${gdjeP} → naslov`);
