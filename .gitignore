@@ -1,0 +1,20 @@
+# Firebase
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Node (alati)
+node_modules/
+
+# Izvorne snimke u punoj kvaliteti NE idu u Git.
+# Čuvaju se na školskom disku; u public/audio idu samo smanjeni MP3.
+*.wav
+*.flac
+*.aiff
+izvorno/
+
+# Sustav
+.DS_Store
+Thumbs.db
+desktop.ini

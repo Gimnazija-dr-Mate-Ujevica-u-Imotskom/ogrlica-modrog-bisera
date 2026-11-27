@@ -1,0 +1,81 @@
+{
+  "verzija": 1,
+  "lokacije": [
+    {
+      "id": "01",
+      "naziv": {
+        "hr": "Modro jezero",
+        "en": "",
+        "de": "",
+        "it": "",
+        "fr": ""
+      },
+      "zastita": {
+        "hr": "[PROBNI TEKST] Ovdje dolazi kratka poruka o tome kako čuvati ovu lokaciju.",
+        "en": "",
+        "de": "",
+        "it": "",
+        "fr": ""
+      },
+      "price": [
+        {
+          "id": "01-a",
+          "vrsta": "legenda",
+          "naslov": {
+            "hr": "[PROBNI NASLOV]",
+            "en": "",
+            "de": "",
+            "it": "",
+            "fr": ""
+          },
+          "tekst": {
+            "hr": "[PROBNI TEKST] Ovdje dolazi priča koju zapišu učenici.",
+            "en": "",
+            "de": "",
+            "it": "",
+            "fr": ""
+          },
+          "audio": {}
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "naziv": {
+        "hr": "Crveno jezero",
+        "en": "",
+        "de": "",
+        "it": "",
+        "fr": ""
+      },
+      "zastita": {
+        "hr": "[PROBNI TEKST] Ovdje dolazi kratka poruka o tome kako čuvati ovu lokaciju.",
+        "en": "",
+        "de": "",
+        "it": "",
+        "fr": ""
+      },
+      "price": [
+        {
+          "id": "02-a",
+          "vrsta": "znamenitost",
+          "naslov": {
+            "hr": "[PROBNI NASLOV]",
+            "en": "",
+            "de": "",
+            "it": "",
+            "fr": ""
+          },
+          "tekst": {
+            "hr": "[PROBNI TEKST] Ovdje dolazi priča koju zapišu učenici.",
+            "en": "",
+            "de": "",
+            "it": "",
+            "fr": ""
+          },
+          "audio": {}
+        }
+      ]
+    }
+  ]
+}
