@@ -1,6 +1,7 @@
 # Postavljanje: školski račun, Firebase, domena, objava
 
-Ovo se radi **jednom**, redom. Nazivi gumba u Googleovim sučeljima mogu se s
+Ovo se radi **jednom**, redom. Firebase Hosting i Firebaseova domena (koraci 4–5)
+zamijenjeni su GitHub Pagesom (odjeljak odmah ispod). Nazivi gumba u Googleovim sučeljima mogu se s
 vremenom promijeniti; ako se nešto ne poklapa, traži najsličniju opciju.
 
 ---
@@ -11,6 +12,52 @@ vremenom promijeniti; ako se nešto ne poklapa, traži najsličniju opciju.
 - Pristup imaju **barem dvije osobe** (npr. mentorica informatike i koordinatorica).
 - Pristupni podaci čuvaju se u tajništvu, uz ostale školske pristupne podatke.
 - Domena se plaća iz proračuna projekta (stavka 5 troškovnika).
+
+## Objava na GitHub Pages (odabrano 2. 12. 2026.)
+
+Stranica se objavljuje na **GitHub Pages**, jer ne traži nove račune ni karticu.
+Firebase (koraci 2–4 niže) treba samo za **brojanje** skeniranja u Firestoreu;
+dok nije postavljen, aplikacija radi u probnom načinu i ništa ne broji.
+
+**Jednom, u postavkama repozitorija** (treba ulogu Admin):
+*Settings → Pages → Build and deployment → Source:* **GitHub Actions**.
+
+Nakon toga svaka promjena na grani `main` objavljuje se sama (Action
+*Objava na GitHub Pages*, oko minutu). Ručno: *Actions → Objava na GitHub Pages →
+Run workflow*.
+
+Adresa: `https://gimnazija-dr-mate-ujevica-u-imotskom.github.io/ogrlica-modrog-bisera/`
+
+**Kratke adrese za QR kodove** (`/L/01`, `/l/01`): GitHub Pages nema pravila
+preusmjeravanja kao `firebase.json`, pa `alati/pripremi-pages.mjs` za svaku lokaciju
+iz `price.json` izradi malu stranicu `L/01/index.html` koja preusmjeri na `?l=01`.
+Za broj koji još nema stranicu isto radi `public/404.html`.
+
+Ograničenja (prema GitHubovim uputama, mogu se promijeniti — provjeriti u
+dokumentaciji pod *GitHub Pages limits*): stranica do otprilike 1 GB i okvirno
+100 GB prijenosa mjesečno. Video zato ide samo kao poveznica.
+
+### Školska poddomena
+
+Domenom `skole.hr` upravlja CARNET, pa DNS zapis traži **administrator resursa (AR)**
+škole od CARNET-a (helpdesk). Traži se:
+
+- **CNAME** zapis: `<poddomena>` → `gimnazija-dr-mate-ujevica-u-imotskom.github.io`
+  (bez `/ogrlica-modrog-bisera`, s točkom na kraju ako sučelje to traži)
+
+Kad CARNET javi da je zapis upisan:
+
+1. *Settings → Pages → Custom domain* → upisati punu poddomenu → *Save*.
+   **Ne upisivati prije**: čim je upisana, github.io adresa preusmjerava na nju, pa bi
+   stranica bila nedostupna dok DNS ne proradi.
+2. Pričekati da GitHub izda certifikat (do nekoliko sati), pa uključiti
+   **Enforce HTTPS**.
+3. Provjeriti `https://<poddomena>/L/01`.
+
+Datoteka `CNAME` u repozitoriju ne treba: kod objave preko GitHub Actionsa
+domena se upisuje samo u postavkama.
+
+---
 
 ## 1. Školski Google račun
 
@@ -100,6 +147,10 @@ Probne naljepnice mogu voditi na `https://<ID-PROJEKTA>.WEB.APP/L/01`. Konačne 
 
 ## 6. Pristup za učenike (GitHub)
 
-Repozitorij je privatan. Tim učenika dobiva ulogu **Write**:
+Repozitorij je **javan** (od 2. 12. 2026.): kod, povijest i opisi pull requestova
+vidljivi su svima. U repozitorij nikad ne ide ništa osobno: imena učenika,
+fotografije s licima ili snimke glasa bez pisane privole, pristupni podaci.
+
+Tim učenika dobiva ulogu **Write**:
 *Settings → Collaborators and teams → Add teams*. Write dopušta grane i pull
 requestove, ali ne mijenjanje postavki repozitorija.

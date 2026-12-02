@@ -26,6 +26,10 @@ Preusmjeravanje je **302 (privremeno)**, da ga preglednici ne zapamte zauvijek.
 Firebase Dynamic Links su ugašeni, a Cloud Functions traže plan s karticom —
 zato statično pravilo, a ne funkcija.
 
+*Dopuna 2. 12. 2026.:* stranica se objavljuje na GitHub Pages, koji nema pravila
+preusmjeravanja. Zato `alati/pripremi-pages.mjs` pri svakoj objavi izradi malu
+stranicu `L/07/index.html` za svaku lokaciju. Adresa na ploči ostaje ista (`/L/07`).
+
 ## 3. Sav pristup podacima kroz `baza.js`
 
 Nijedna druga datoteka ne zna za Firebase.

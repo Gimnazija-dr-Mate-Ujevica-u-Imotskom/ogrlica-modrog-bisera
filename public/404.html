@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Ogrlica Modrog bisera</title>
+  <script>
+    // Kratka adresa s QR koda (/L/07) za koju još nema stranice:
+    // preusmjeri na ?l=07. Sve ostalo vodi na naslovnicu.
+    (function () {
+      var m = location.pathname.match(/^(.*)\/[Ll]\/([0-9]{2})\/?$/);
+      if (m) location.replace(m[1] + "/?l=" + m[2]);
+    })();
+
+    // Naslovnica: na github.io je u podmapi repozitorija, na vlastitoj domeni u korijenu.
+    function naslovnica() {
+      if (location.hostname.endsWith(".github.io")) {
+        return "/" + location.pathname.split("/")[1] + "/";
+      }
+      return "/";
+    }
+  </script>
+</head>
+<body>
+  <h1>Ogrlica Modrog bisera</h1>
+  <p>Ova stranica ne postoji. <a id="naslovnica" href="/">Na naslovnicu</a></p>
+  <script>document.getElementById("naslovnica").href = naslovnica();</script>
+</body>
+</html>
