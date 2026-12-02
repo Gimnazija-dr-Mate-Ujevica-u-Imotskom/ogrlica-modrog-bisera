@@ -18,3 +18,6 @@ izvorno/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Objava na GitHub Pages (izrađuje alati/pripremi-pages.mjs)
+_site/

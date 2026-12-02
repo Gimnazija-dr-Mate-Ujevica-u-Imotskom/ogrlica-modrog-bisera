@@ -62,7 +62,11 @@ provjera automatski pokreće na GitHubu za svaki pull request.
 
 ## Objava
 
-Vidi [docs/POSTAVLJANJE.md](docs/POSTAVLJANJE.md).
+Svaka promjena na grani `main` sama se objavljuje na GitHub Pages:
+https://gimnazija-dr-mate-ujevica-u-imotskom.github.io/ogrlica-modrog-bisera/
+
+Kratke adrese za QR kodove (`/L/01`) izrađuje `alati/pripremi-pages.mjs`.
+Sve o objavi i školskoj poddomeni: [docs/POSTAVLJANJE.md](docs/POSTAVLJANJE.md).
 
 ## Pravila koja se ne krše
 
