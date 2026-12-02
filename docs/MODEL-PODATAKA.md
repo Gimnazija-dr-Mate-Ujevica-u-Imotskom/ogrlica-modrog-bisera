@@ -16,7 +16,16 @@
           "vrsta": "legenda",
           "naslov": { "hr": "…", "en": "…", "de": "…", "it": "…", "fr": "…" },
           "tekst":  { "hr": "…", "en": "…", "de": "…", "it": "…", "fr": "…" },
-          "audio":  { "hr": "audio/07-a-hr.mp3", "en": "audio/07-a-en.mp3" }
+          "audio":  { "hr": "audio/07-a-hr.mp3", "en": "audio/07-a-en.mp3" },
+          "slike": [
+            {
+              "datoteka": "slike/07-a-1.webp",
+              "opis":  { "hr": "…", "en": "…" },
+              "izvor": "Obiteljski album, uz dopuštenje vlasnika",
+              "ai": false
+            }
+          ],
+          "video": { "url": "https://www.youtube.com/watch?v=…", "ai": true }
         }
       ]
     }
@@ -33,6 +42,19 @@
 | `vrsta` | Jedno od: `legenda`, `povijest`, `znamenitost`, `saljiva`, `bastina`. Dok se ne odluči: `neodredeno` (provjera tada samo upozorava). |
 | `naslov`, `tekst` | Hrvatski obavezan. Dok prijevod ne postoji, ostaviti `""` — aplikacija tada prikaže hrvatski uz napomenu. |
 | `audio` | Samo jezici za koje snimka postoji. Datoteka mora biti u `public/audio/`. Zvuk se **ne** nadomješta drugim jezikom. |
+
+| `slike` | Neobavezno. Svaka slika **mora** imati `izvor` i `ai` (`true` ako ju je izradila umjetna inteligencija). Datoteka u `public/slike/`, po mogućnosti WebP, **do 300 KB**. |
+| `video` | Neobavezno. Samo **poveznica** (npr. školski YouTube kanal), nikad datoteka u repozitoriju. `ai: true` ako je video izrađen uz pomoć umjetne inteligencije. |
+
+### Slike i video — pravila
+
+- **Stara fotografija** ide u aplikaciju samo uz dopuštenje vlasnika (obitelj, muzej,
+  arhiv), a u `izvor` se upisuje odakle je.
+- **Sadržaj izrađen umjetnom inteligencijom** (npr. Grok) uvijek ima `"ai": true`.
+  Aplikacija tada uz njega ispisuje da je izrađen uz pomoć umjetne inteligencije,
+  da ga posjetitelj ne bi shvatio kao povijesni dokument.
+- **Učenici u videu** samo uz pisanu privolu roditelja.
+- **Video** se ne stavlja na Firebase: besplatni plan ima oko 360 MB prijenosa dnevno.
 
 ### Redoslijed rada (iz plana projekta)
 
@@ -54,7 +76,17 @@ dopuštaju samo dodavanje, ništa drugo.
 |---|---|---|
 | `lokacija` | `"07"` | |
 | `jezik` | `"de"` | jezik prikazan u trenutku događaja |
-| `vrsta` | `"skeniranje"` | ili `"citanje"`, `"slusanje"` |
+| `vrsta` | `"skeniranje"` | ili `"citanje"`, `"slusanje"`, `"video"` — vidi niže |
 | `vrijeme` | timestamp | vrijeme uređaja; pravila odbijaju odstupanje veće od 1 h |
+
+Kada se što bilježi:
+
+- **skeniranje** — lokacija otvorena adresom `?l=07` (QR kod preko `/L/07`).
+  Otvaranje s popisa lokacija (`?l=07&iz=popis`) se **ne** broji.
+- **citanje** — posjetitelj je otvorio tekst priče.
+- **slusanje** — posjetitelj je pokrenuo snimku.
+- **video** — posjetitelj je otvorio poveznicu na video.
+
+Svaki se događaj bilježi najviše jednom po posjetu stranici, za svaki jezik posebno.
 
 Nema osobnih podataka. Vidi [ODLUKE.md](ODLUKE.md), odluka 7.
