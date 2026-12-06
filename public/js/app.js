@@ -16,11 +16,13 @@ import {
 } from "./baza.js";
 import { JEZICI, pocetniJezik, spremiJezik } from "./jezik.js";
 import { nacrtajPopis, nacrtajLokaciju, nacrtajPoruku, element } from "./prikaz.js";
+import { t } from "./tekstovi.js";
 
 const NASLOV = "Ogrlica Modrog bisera";
 
 const sadrzaj = document.getElementById("sadrzaj");
 const izbornikJezika = document.getElementById("jezici");
+const vezaNaKanal = document.querySelector("#youtube-kanal .natpis");
 
 const parametri = new URLSearchParams(location.search);
 const idLokacije = parametri.get("l");
@@ -42,6 +44,7 @@ if (idLokacije && lokacijaPostoji && izQrKoda) {
 // Vraća true ako je prikazana postojeća lokacija.
 async function prikazi() {
   document.documentElement.lang = jezik;
+  if (vezaNaKanal) vezaNaKanal.textContent = t(jezik, "youtubeKanal");
   try {
     if (idLokacije) {
       const lokacija = await dohvatiLokaciju(idLokacije, jezik);

@@ -55,6 +55,11 @@
   da ga posjetitelj ne bi shvatio kao povijesni dokument.
 - **Učenici u videu** samo uz pisanu privolu roditelja.
 - **Video** se ne stavlja na Firebase: besplatni plan ima oko 360 MB prijenosa dnevno.
+- **Gdje su videi:** školski YouTube kanal
+  <https://www.youtube.com/channel/UCmG1S_sZEdKM8P-x9-diLDQ>. Poveznica na kanal
+  stoji u podnožju svake stranice aplikacije (`public/index.html`). Video za
+  pojedinu priču upisuje se u `video.url` kao poveznica na taj video
+  (`https://www.youtube.com/watch?v=…` ili `https://youtu.be/…`).
 
 ### Redoslijed rada (iz plana projekta)
 

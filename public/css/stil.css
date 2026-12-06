@@ -230,6 +230,28 @@ audio {
   font-size: 1.1rem;
 }
 
+/* --- Podnožje: školski YouTube kanal --- */
+
+footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rub);
+  font-size: 0.95rem;
+}
+
+.youtube-kanal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem; /* dovoljno velik za prst */
+  color: var(--modra);
+  text-decoration: none;
+}
+
+.youtube-kanal .natpis {
+  text-decoration: underline;
+}
+
 /* Vidljiv fokus za tipkovnicu */
 :focus-visible {
   outline: 3px solid #f5a623;
