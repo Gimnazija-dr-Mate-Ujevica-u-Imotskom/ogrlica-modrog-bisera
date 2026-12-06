@@ -27,8 +27,11 @@ public/                 ← sve što se objavljuje na internetu
   slike/                ← fotografije uz priče (WebP, do 300 KB)
 alati/
   provjeri-podatke.mjs  ← provjera price.json prije objave
+  pripremi-pages.mjs    ← priprema objave na GitHub Pages i kratke adrese /L/01
+  qr/generiraj-qr.mjs   ← QR kodovi i naljepnice za ispis
 docs/
   ODLUKE.md             ← zašto je projekt napravljen baš ovako
+  QR-OZNAKE.md          ← izrada QR kodova, pilot, registar oznaka
   POSTAVLJANJE.md       ← školski Google račun, Firebase, domena, objava
   MODEL-PODATAKA.md     ← kako se upisuje priča
 firebase.json           ← objava i preusmjeravanja /L/07 → lokacija 07
@@ -68,9 +71,12 @@ provjera automatski pokreće na GitHubu za svaki pull request.
 ## Objava
 
 Svaka promjena na grani `main` sama se objavljuje na GitHub Pages:
-https://gimnazija-dr-mate-ujevica-u-imotskom.github.io/ogrlica-modrog-bisera/
+https://projekti.gimnazija-mujevica-im.skole.hr/ (školska poddomena; dok nije upisana u
+postavkama Pagesa: https://gimnazija-dr-mate-ujevica-u-imotskom.github.io/ogrlica-modrog-bisera/)
 
 Kratke adrese za QR kodove (`/L/01`) izrađuje `alati/pripremi-pages.mjs`.
+Same QR kodove i naljepnice za ispis izrađuje `alati/qr/generiraj-qr.mjs`
+(upute: [docs/QR-OZNAKE.md](docs/QR-OZNAKE.md)).
 Sve o objavi i školskoj poddomeni: [docs/POSTAVLJANJE.md](docs/POSTAVLJANJE.md).
 
 ## Pravila koja se ne krše

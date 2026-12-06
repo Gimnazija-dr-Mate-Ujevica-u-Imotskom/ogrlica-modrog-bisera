@@ -1,0 +1,12 @@
+{
+  "name": "ogrlica-qr",
+  "private": true,
+  "description": "Izrada QR kodova i naljepnica za lokacije (samo alat, ne dio aplikacije).",
+  "type": "module",
+  "scripts": {
+    "qr": "node generiraj-qr.mjs"
+  },
+  "dependencies": {
+    "qrcode": "1.5.4"
+  }
+}
