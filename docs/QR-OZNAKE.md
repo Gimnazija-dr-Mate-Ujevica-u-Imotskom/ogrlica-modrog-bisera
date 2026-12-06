@@ -15,8 +15,8 @@ npm install
 Zatim, svaki put kad se doda ili promijeni lokacija:
 
 ```
-node generiraj-qr.mjs                                        ← probna adresa (github.io)
-node generiraj-qr.mjs --adresa https://<školska-poddomena>   ← konačne ploče
+node generiraj-qr.mjs                       ← školska poddomena (zadano)
+node generiraj-qr.mjs --adresa https://…    ← neka druga adresa, samo za probu
 ```
 
 Rezultat je u mapi `ispis/` u korijenu repozitorija (ne sprema se u Git):
@@ -31,17 +31,17 @@ Rezultat je u mapi `ispis/` u korijenu repozitorija (ne sprema se u Git):
 
 - Kod vodi na kratku adresu `/L/07/`, nikad izravno na aplikaciju.
 - **Jezik se ne kodira.** Jedan kod po lokaciji; jezik bira posjetitelj.
-- Domena se piše **velikim slovima** (`HTTPS://…`), jer QR tada koristi gušći zapis i
-  kod je krupniji. Na GitHub Pagesu putanja razlikuje velika i mala slova, pa
-  skripta velikim slovima piše samo domenu. Na školskoj poddomeni cijela adresa
-  je velikim slovima.
+- U kodu je npr. `HTTPS://PROJEKTI.GIMNAZIJA-MUJEVICA-IM.SKOLE.HR/L/01/`, sve velikim
+  slovima, jer QR tada koristi gušći zapis i kod je krupniji. Na ploči je ispisano
+  `projekti.gimnazija-mujevica-im.skole.hr/l/01` (obje inačice rade).
+- Za neku drugu adresu skripta velikim slovima piše samo domenu, jer GitHub Pages
+  u putanji razlikuje velika i mala slova.
 - Postavke koje se ne mijenjaju: razina ispravka **H** (30 %), tiha zona **4 modula**,
   **crno na bijelom**.
 
-**Probna i konačna adresa nisu iste gustoće.** S probnom adresom (github.io) kod
-je verzije 8 (49 × 49 kvadratića), a sa školskom poddomenom verzije 4 (33 × 33).
-Konačni kod je zato krupniji i lakše se čita. Probne naljepnice služe za
-provjeru materijala, mjesta i signala, a ne za konačnu veličinu koda.
+Sa školskom poddomenom kod je verzije 5 (37 × 37 kvadratića). S github.io adresom
+bio bi verzije 8 (49 × 49), dakle sitniji. Zato **i probne naljepnice idu na školsku
+poddomenu**: pilot tada provjerava upravo kod koji će biti na konačnim pločama.
 
 ## Naljepnica
 
@@ -74,8 +74,8 @@ tjedna, bez istraživanja što je na njoj pisalo.
 
 ## Prije narudžbe konačnih ploča
 
-- [ ] Školska poddomena radi, `https://<poddomena>/L/01/` otvara lokaciju 01
-- [ ] Kodovi izrađeni s `--adresa https://<poddomena>`
+- [ ] `https://projekti.gimnazija-mujevica-im.skole.hr/L/01/` otvara lokaciju 01, s lokotom (HTTPS)
+- [ ] Kodovi izrađeni bez `--adresa` (školska poddomena)
 - [ ] Svaki kod provjeren s tri mobitela, s udaljenosti od 1 m
 - [ ] Materijal: Dibond 3 mm, UV tisak, **mat** laminat, zaobljeni kutovi, 4 rupe
 - [ ] Inox vijci i distanceri naručeni zasebno

@@ -3,8 +3,8 @@
 // Pokretanje (jednom: npm install u ovoj mapi):
 //   cd alati/qr
 //   npm install
-//   node generiraj-qr.mjs                                  ← probna adresa (github.io)
-//   node generiraj-qr.mjs --adresa https://ogrlica.primjer.hr   ← konačna domena
+//   node generiraj-qr.mjs                         ← školska poddomena (zadano)
+//   node generiraj-qr.mjs --adresa https://…      ← neka druga adresa
 //
 // Rezultat (u mapi ispis/ u korijenu repozitorija, ne sprema se u Git):
 //   ispis/qr/01.svg …       ← sam QR kod, za tiskaru
@@ -23,8 +23,9 @@ import { fileURLToPath } from "node:url";
 const KORIJEN = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const ISPIS = join(KORIJEN, "ispis");
 
-// Probna adresa dok škola nema svoju domenu. Konačne ploče idu SAMO na školsku domenu.
-const PROBNA_ADRESA = "https://gimnazija-dr-mate-ujevica-u-imotskom.github.io/ogrlica-modrog-bisera";
+// Školska poddomena (CNAME prema GitHub Pagesu, CARNET, prosinac 2026.).
+// Ploče na terenu idu SAMO na ovu adresu, nikad na github.io.
+const SKOLSKA_ADRESA = "https://projekti.gimnazija-mujevica-im.skole.hr";
 
 const POSTAVKE_QR = {
   errorCorrectionLevel: "H", // čita se i kad je do 30 % koda oštećeno
@@ -62,15 +63,15 @@ writeFileSync(join(ISPIS, "naljepnice.html"), stranicaNaljepnica(naljepnice, adr
 
 console.log(popis.join("\n"));
 console.log(`\nGotovo: ${naljepnice.length} kodova u ispis/qr/, naljepnice u ispis/naljepnice.html`);
-if (adresa === PROBNA_ADRESA) {
-  console.log("Napomena: korištena je PROBNA adresa (github.io). Konačne ploče samo na školsku domenu.");
+if (adresa !== SKOLSKA_ADRESA) {
+  console.log(`Napomena: adresa nije školska poddomena (${SKOLSKA_ADRESA}). Takve kodove ne stavljati na teren.`);
 }
 
 // --- Pomoćne funkcije ---
 
 function procitajAdresu(argumenti) {
   const i = argumenti.indexOf("--adresa");
-  const a = (i >= 0 ? argumenti[i + 1] : PROBNA_ADRESA)?.replace(/\/+$/, "");
+  const a = (i >= 0 ? argumenti[i + 1] : SKOLSKA_ADRESA)?.replace(/\/+$/, "");
   if (!a || !/^https:\/\/[^/]+/i.test(a)) {
     console.error('POGREŠKA: adresa mora počinjati s https://, npr. --adresa https://ogrlica.primjer.hr');
     process.exit(1);
