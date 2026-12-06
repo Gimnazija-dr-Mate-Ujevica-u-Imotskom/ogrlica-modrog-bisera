@@ -10,6 +10,7 @@ import { ZADANI_JEZIK } from "./jezik.js";
 const TEKSTOVI = {
   hr: {
     pogledajVideo: "Pogledaj video",
+    youtubeKanal: "Videozapisi na školskom YouTube kanalu",
     izvor: "Izvor",
     izradioAI: "Izrađeno uz pomoć umjetne inteligencije.",
     procitaj: "Pročitaj",
@@ -25,6 +26,7 @@ const TEKSTOVI = {
   },
   en: {
     pogledajVideo: "Watch the video",
+    youtubeKanal: "Videos on our school’s YouTube channel",
     izvor: "Source",
     izradioAI: "Created with the help of artificial intelligence.",
     procitaj: "Read",
@@ -40,6 +42,7 @@ const TEKSTOVI = {
   },
   de: {
     pogledajVideo: "Video ansehen",
+    youtubeKanal: "Videos auf dem YouTube-Kanal unserer Schule",
     izvor: "Quelle",
     izradioAI: "Mit Hilfe künstlicher Intelligenz erstellt.",
     procitaj: "Lesen",
@@ -55,6 +58,7 @@ const TEKSTOVI = {
   },
   it: {
     pogledajVideo: "Guarda il video",
+    youtubeKanal: "Video sul canale YouTube della nostra scuola",
     izvor: "Fonte",
     izradioAI: "Realizzato con l’aiuto dell’intelligenza artificiale.",
     procitaj: "Leggi",
@@ -70,6 +74,7 @@ const TEKSTOVI = {
   },
   fr: {
     pogledajVideo: "Voir la vidéo",
+    youtubeKanal: "Vidéos sur la chaîne YouTube de notre école",
     izvor: "Source",
     izradioAI: "Réalisé à l’aide de l’intelligence artificielle.",
     procitaj: "Lire",
