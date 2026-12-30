@@ -13,6 +13,10 @@ import { ZADANI_JEZIK } from "./jezik.js";
 
 const PUTANJA_PRICA = "podaci/price.json";
 
+// Događaji se zapisuju u bazu samo s objavljene školske stranice.
+// Svugdje drugdje (localhost, učeničke kopije) radi probni način.
+const SKOLSKA_DOMENA = "projekti.gimnazija-mujevica-im.skole.hr";
+
 let podaci = null; // učitava se jednom, pri prvom pozivu
 
 async function ucitajPodatke() {
@@ -103,7 +107,7 @@ async function zabiljeziDogadaj(idLokacije, jezik, vrsta) {
   const dogadaj = { lokacija: idLokacije, jezik, vrsta, vrijeme: new Date().toISOString() };
 
   const { apiKey, projectId } = firebaseKonfig;
-  if (!apiKey || !projectId) {
+  if (location.hostname !== SKOLSKA_DOMENA || !apiKey || !projectId) {
     console.info("[probni način] događaj nije zapisan u bazu:", dogadaj);
     return;
   }
