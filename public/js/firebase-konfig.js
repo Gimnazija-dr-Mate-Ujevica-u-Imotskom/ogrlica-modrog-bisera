@@ -10,5 +10,5 @@
 
 export const firebaseKonfig = {
   apiKey: "",
-  projectId: "",
+  projectId: "ogrlica-modrog-bisera",
 };
