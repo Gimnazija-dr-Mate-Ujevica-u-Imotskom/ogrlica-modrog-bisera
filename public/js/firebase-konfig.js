@@ -9,6 +9,6 @@
 // sve radi, samo se događaji ispisuju u konzolu preglednika umjesto u bazu.
 
 export const firebaseKonfig = {
-  apiKey: "",
-  projectId: "",
+  apiKey: "AIzaSyAifArhwIMyJ5cUYnCbUufdcAxH_8iZtsI",
+  projectId: "ogrlica-modrog-bisera",
 };
