@@ -45,7 +45,13 @@ Domenom `skole.hr` upravlja CARNET, pa DNS zapis traži **administrator resursa 
 - **CNAME** zapis: `<poddomena>` → `gimnazija-dr-mate-ujevica-u-imotskom.github.io`
   (bez `/ogrlica-modrog-bisera`, s točkom na kraju ako sučelje to traži)
 
-Kad CARNET javi da je zapis upisan:
+**Upisano (CARNET, prosinac 2026.):** `projekti.gimnazija-mujevica-im.skole.hr` →
+`gimnazija-dr-mate-ujevica-u-imotskom.github.io`. Stranica je tada u **korijenu**
+poddomene (`https://projekti.gimnazija-mujevica-im.skole.hr/`), bez
+`/ogrlica-modrog-bisera/`. Poddomena time pripada samo ovom projektu; drugi školski
+projekt na GitHub Pagesu trebao bi svoju poddomenu.
+
+Kad CARNET javi da je zapis upisan (i **nakon** što je Pages uključen, korak iznad):
 
 1. *Settings → Pages → Custom domain* → upisati punu poddomenu → *Save*.
    **Ne upisivati prije**: čim je upisana, github.io adresa preusmjerava na nju, pa bi
@@ -56,6 +62,11 @@ Kad CARNET javi da je zapis upisan:
 
 Datoteka `CNAME` u repozitoriju ne treba: kod objave preko GitHub Actionsa
 domena se upisuje samo u postavkama.
+
+**Preporuka (neobavezno):** potvrditi domenu za GitHub organizaciju
+(*organizacija → Settings → Pages → Add a domain*). GitHub tada traži još jedan
+**TXT** zapis od CARNET-a. To sprječava da netko drugi preuzme poddomenu ako se
+Pages jednog dana isključi, a CNAME zapis ostane.
 
 ---
 

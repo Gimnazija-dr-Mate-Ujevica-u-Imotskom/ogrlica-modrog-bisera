@@ -21,3 +21,6 @@ desktop.ini
 
 # Objava na GitHub Pages (izrađuje alati/pripremi-pages.mjs)
 _site/
+
+# Ispis QR kodova i naljepnica (izrađuje alati/qr/generiraj-qr.mjs)
+ispis/
